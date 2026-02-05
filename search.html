@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>검색 결과 - 씨네큐브</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/search.css" />
+    <script src="js/now-timetable.js" defer></script>
+    <script src="js/movies-data.js" defer></script>
+
+    <script src="js/layout.js" defer></script>
+    <script src="js/searchstyle.js" defer></script>
+    <script src="js/booking-window.js" defer></script>
+</head>
+
+<body>
+
+    <div id="layout-header"></div>
+
+
+    <main class="wrap search-body">
+
+        <div class="page-search-area">
+            <div class="page-search-box">
+                <input type="text" class="page-search-input" id="pageSearchInput" placeholder="검색어를 입력해 주세요"
+                    autocomplete="off">
+                <button type="button" class="page-search-btn" id="pageSearchBtn"><span
+                        class="page-search-icon"></span></button>
+            </div>
+            <div id="searchSuggestions" class="search-suggestions" style="display:none;"></div>
+        </div>
+
+        <div class="result-bar">
+            <span class="result-label">영화 검색</span>
+            <span class="result-count-num" id="count">0</span>
+            <span class="result-unit">건</span>
+        </div>
+
+        <div class="movie-grid" id="resultGrid"></div>
+
+        <div class="no-result" id="noResult" style="display:none;">
+            <div class="no-icon">🎬</div>
+            <div class="no-text">검색 조건에 맞는 영화가 없습니다.</div>
+        </div>
+    </main>
+
+    <div id="layout-footer"></div>
+
+
+</body>
+
+</html>

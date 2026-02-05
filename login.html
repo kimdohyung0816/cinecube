@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>씨네큐브 로그인</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/search.css" />
+
+    <script src="js/login.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/searchstyle.js" defer></script>
+    <script src="js/booking-window.js" defer></script>
+</head>
+
+<body>
+    <div id="layout-header"></div>
+
+    <h1>씨네큐브 로그인</h1>
+
+    <div class="loginUI">
+        <form id="loginform">
+            <div class="loginID">
+                <label for="userId"><small>아이디</small></label>
+                <input type="text" class="id" id="userId" placeholder="아이디를 입력하세요">
+            </div>
+
+            <div class="loginPW">
+                <label for="userPw"><small>비밀번호</small></label>
+                <input type="password" class="pw" id="userPw" placeholder="비밀번호를 입력하세요">
+            </div>
+
+            <div class="remember-wrap">
+                <input type="checkbox" id="idremember">
+                <label for="idremember">아이디 저장</label>
+            </div>
+
+            <div id="commonError" class="error-message" style="display:none;">
+                아이디와 비밀번호를 입력해주세요.
+            </div>
+
+            <button class="button" type="submit">로그인하기</button>
+        </form>
+
+        <ul class="find_wrap">
+            <li><a href="#">아이디찾기</a></li>
+            <li><small>|</small></li>
+            <li><a href="#">비밀번호재설정</a></li>
+        </ul>
+
+        <section class="oauthLogin_Section">
+            <div class="oauth_Kakao"><img src="imgs/icon/sns_btn_kakao_mo.svg" alt="카카오"></div>
+            <div class="oauth_Naver"><img src="imgs/icon/sns_btn_naver_mo.svg" alt="네이버"></div>
+            <div class="oauth_Apple"><img src="imgs/icon/sns_btn_apple_mo.svg" alt="애플"></div>
+        </section>
+
+        <a href="signup_Step1.html" class="signup-link">회원가입하기</a>
+    </div>
+
+    <div id="layout-footer"></div>
+
+
+    <div class="fixed-btn-wrap">
+        <div class="f-icon bg-fill">
+            <img src="imgs/checkBox/07260952.svg" alt="정보">
+        </div>
+        <div class="f-icon bg-white" id="goTopBtn">
+            <img src="imgs/checkBox/07071031.png" alt="TOP">
+        </div>
+    </div>
+</body>
+
+</html>

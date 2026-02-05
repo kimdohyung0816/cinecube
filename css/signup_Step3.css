@@ -1,0 +1,331 @@
+/* ===== 기본 설정 ===== */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ===== 회원가입 컨테이너 (카드) ===== */
+.signup-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-area img {
+    width: 180px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.page-subhead {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #888;
+}
+
+/* --- 회원가입 스텝 바 스타일 추가 --- */
+
+/* --- 회원가입 스텝 바 스타일 (이미지 기반 정밀 수정) --- */
+
+.signup-step-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e9e9e9;
+    /* 이미지와 유사한 연한 회색 배경 */
+    border-radius: 12px;
+    padding: 8px;
+    /* 내부 여백 조절 */
+    margin: 30px 0 30px 0;
+    width: 100%;
+}
+
+.step-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+    /* 높이감 조정 */
+    color: #aaaaaa;
+    /* 비활성 상태의 연한 회색 글자 */
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* 현재 활성화된 단계 강조 (3단계) */
+.step-item.active {
+    background-color: #ffffff;
+    /* 활성 박스 흰색 */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    /* 부드러운 그림자 */
+    color: #111111;
+    /* 활성 상태 글자 검정 */
+}
+
+.step-num {
+    display: block;
+    font-size: 11px;
+    /* 단계 표시 작게 */
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+/* 각 단계 텍스트 공통 스타일 */
+.step-txt1,
+.step-txt2,
+.step-txt3,
+.step-txt4 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* 활성화된 단계의 텍스트 색상 강제 지정 */
+.step-item.active [class^="step-txt"] {
+    color: #000000;
+}
+
+/* 반응형 모바일 대응 */
+@media (max-width: 480px) {
+    .signup-step-bar {
+        padding: 5px;
+    }
+
+    .step-item {
+        padding: 8px 0;
+    }
+
+    .step-num {
+        font-size: 10px;
+    }
+
+    .step-txt1,
+    .step-txt2,
+    .step-txt3,
+    .step-txt4 {
+        font-size: 12px;
+    }
+}
+
+hr {
+    border: 0;
+    height: 0.05cm;
+    background-color: #111;
+    margin: 20px 0 25px 0;
+    opacity: 1;
+}
+
+/* ===== 입력 박스 스타일 및 포커스 애니메이션 ===== */
+.input-box-wrap {
+    background-color: #e3e3e3;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 8px;
+    position: relative;
+    cursor: text;
+    border: 1.5px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.input-box-wrap:focus-within {
+    border-color: #000000;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.input-label-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    pointer-events: none;
+}
+
+.input-label-row label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+}
+
+.input-label-row .point {
+    color: yellowgreen;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.custom-input {
+    width: 100%;
+    border: none !important;
+    background: transparent !important;
+    padding: 4px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    outline: none;
+}
+
+.custom-input::placeholder {
+    color: #bbb;
+}
+
+.id-box-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-check-small {
+    background: #fff;
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.input-guide-text {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 16px;
+    padding-left: 4px;
+}
+
+/* ===== 라디오 섹션 스타일 ===== */
+.radio-section {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.radio-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.radio-group input[type="radio"]:checked+label {
+    background-color: yellowgreen;
+    color: black;
+    border-color: black;
+    font-weight: 700;
+}
+
+/* ===== 하단 버튼 디자인 ===== */
+.btn-cancel-custom {
+    flex: 1;
+    height: 45px;
+    background-color: white;
+    color: #888;
+    border: 1px solid #d3d3d3;
+    border-radius: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* 양쪽 정렬로 통일 */
+    padding: 0 25px;
+}
+
+.btn-submit-custom {
+    flex: 1;
+    height: 45px;
+    background-color: #111;
+    color: #fff;
+    border: 1px solid black;
+    border-radius: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+/* ===== 기타 스타일 ===== */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.page-content {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.page-content2 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #888;
+}
+
+.page-content2 .point {
+    color: yellowgreen;
+    font-weight: bold;
+    font-size: large;
+}
+
+.bottom-links {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}

@@ -1,0 +1,366 @@
+:root {
+    --cc-header-h: 0px;
+    /* layout.js가 실제 헤더 높이로 덮어씀 */
+    --cc-header-gap: 0px;
+    /* 헤더와 nav 사이 간격 필요하면 8px 같은 값으로 */
+}
+
+#layout-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* =========================
+   Movie Detail Layout
+   ========================= */
+
+.movie-detail {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 12px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.detail-layout {
+    width: 100%;
+    padding: 60px 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-start;
+    gap: clamp(24px, 4vw, 100px);
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+}
+
+/* Left */
+.detail-left {
+    flex: 0 1 60vw;
+    min-width: calc(23vw * 2);
+    margin-right: 0;
+    text-align: left;
+}
+
+/* Right */
+.detail-right {
+    flex: 0 1 25vw;
+    min-width: calc(20vw);
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+    white-space: pre-line;
+    text-align: left;
+}
+
+#en-title {
+    color: gray;
+    font-weight: bold;
+    font-size: clamp(12px, 1.6vw, 16px);
+}
+
+#title {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+}
+
+/* =========================
+   Poster Gallery
+   ========================= */
+
+.poster-gallery {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.poster-gallery img {
+    width: calc((100% - 10px) / 2);
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* =========================
+   Right Info Card (meta)
+   ========================= */
+
+.info-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid;
+    border-radius: 15px;
+    padding: 10px 25px;
+    margin-top: 35px;
+}
+
+#meta {
+    display: flex;
+    gap: 16px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    padding: 0;
+    list-style: none;
+    flex-direction: column;
+}
+
+#meta li {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    column-gap: 12px;
+    align-items: baseline;
+}
+
+#meta .meta-key {
+    white-space: nowrap;
+    font-weight: 700;
+    color: #777;
+}
+
+#meta .meta-val {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    align-items: center;
+}
+
+#meta .meta-val span {
+    font-size: inherit;
+    font-weight: inherit;
+    color: #777;
+    letter-spacing: inherit;
+    line-height: inherit;
+    white-space: inherit;
+}
+
+/* rating icon: 글자 크기와 비슷하게 */
+.md-rating-icon {
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+    vertical-align: -0.12em;
+    margin-right: 6px;
+}
+
+.md-meta-sep {
+    color: #999;
+    margin: 0 6px;
+}
+
+/* =========================
+   Synopsis
+   ========================= */
+
+#synopsis {
+    line-height: 1.7;
+    margin-bottom: 32px;
+    white-space: pre-line;
+}
+
+/* =========================
+   Actions
+   ========================= */
+
+.actions {
+    display: flex;
+    gap: 12px;
+}
+
+.actions .reserve {
+    width: 80%;
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid black;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: black;
+    color: white;
+}
+
+/* =========================
+   Detail Nav
+   ========================= */
+
+.detail-nav {
+    position: sticky;
+    top: calc(var(--cc-header-h) + var(--cc-header-gap));
+    z-index: 900;
+    top: 86px;
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 5px;
+    background-color: rgb(240, 240, 240);
+    border-radius: 15px;
+    justify-content: stretch;
+}
+
+.detail-nav button {
+    flex: 1 1 0;
+    min-width: 0;
+
+    padding: 12px 0;
+    font-size: clamp(12px, 2.5vw, 18px);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    background-color: rgb(240, 240, 240);
+    border: none;
+    border-radius: 10px;
+    color: gray;
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+.detail-nav button.active {
+    background: #fff;
+    color: #111;
+}
+
+/* =========================
+   Sections
+   ========================= */
+
+#info-section {
+    scroll-margin-top: 80px;
+}
+
+/* Movie Clips */
+#clipsList .clip-item {
+    width: min(760px, 100%);
+    margin: 12px 0;
+}
+
+#clipsList .clip-item iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: 18px;
+    display: block;
+}
+
+/* Stills */
+#stills {
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 80px;
+    border-radius: 15px;
+}
+
+#stills-list {
+    display: flex;
+    gap: 1px;
+}
+
+#stills-list img {
+    width: 33%;
+    scroll-margin-top: 80px;
+}
+
+#stills-list img:first-child {
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+#stills-list img:last-child {
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+/* Divider */
+hr {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* =========================
+   Timetable Cards
+   ========================= */
+
+.md-tt-h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+#timetableCount {
+    color: #7fbf1a;
+    font-weight: 900;
+}
+
+.md-tt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px 18px;
+}
+
+.md-tt-card {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.md-tt-card:hover {
+    border-color: #bfe45c;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    transform: translateY(-1px);
+}
+
+.md-tt-date {
+    font-size: 18px;
+    font-weight: 700;
+    color: gray;
+    margin: 0 0 10px;
+}
+
+.md-tt-dow {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: rgb(160, 160, 160);
+}
+
+.md-tt-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 14px;
+    color: gray;
+}
+
+.md-tt-start {
+    font-weight: 700;
+}
+
+.md-tt-dash {
+    color: #9a9a9a;
+}
+
+.md-tt-end {
+    color: gray;
+}
+
+.md-tt-room {
+    margin-left: 10px;
+    color: #7fbf1a;
+    font-weight: 900;
+}
+
+.md-tt-empty {
+    grid-column: 1 / -1;
+    color: #777;
+    font-size: 14px;
+    padding: 14px 2px;
+}

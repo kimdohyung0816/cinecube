@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>더조은무비 - 회원가입</title>
+
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/signup.css">
+
+  <script src="js/signup.js" defer></script>
+</head>
+
+<body>
+
+  <div class="signup-container">
+    <div class="logo-area">
+      <a href="index.html" style="color: yellowgreen;">
+        <img src="imgs/icons/thejoeun_garo.png" alt="Cinecube"
+          onerror="this.style.display='none'; document.getElementById('alt-logo').style.display='block';">
+        <h2 id="alt-logo" style="display:none; font-weight:900; margin:0; color: yellowgreen;">CINECUBE</h2>
+      </a>
+    </div>
+
+    <div class="page-title">씨네큐브 회원가입</div>
+    <div class="page-subhead">회원가입을 위한 아래 개인정보를 입력해 주세요</div>
+
+    <hr>
+
+    <div class="content-header">
+      <div class="page-content">개인정보 입력</div>
+      <div class="page-content2"><span class="point">&middot;</span> 표시는 필수 입력 사항입니다</div>
+    </div>
+
+    <div class="form-content">
+      <div class="input-box-wrap">
+        <div class="input-label-row">
+          <label>아이디</label>
+          <span class="point">&middot;</span>
+        </div>
+        <div class="id-box-content">
+          <input type="text" id="floatingInput" class="custom-input" placeholder="아이디를 입력하세요">
+          <button type="button" class="btn-check-small" onclick="test()">중복검색</button>
+        </div>
+      </div>
+      <div class="input-guide-text">(6~12자리 영문 및 숫자 조합만 가능합니다.)</div>
+
+      <div class="input-box-wrap">
+        <div class="input-label-row">
+          <label>비밀번호</label>
+          <span class="point">&middot;</span>
+        </div>
+        <input type="password" id="floatingPassword" class="custom-input" placeholder="비밀번호를 입력하세요">
+      </div>
+      <div class="input-guide-text">(특수문자를 포함한 6~12자리 영문,숫자,특수문자 조합으로 비밀번호를 정해 주세요.)</div>
+
+      <div class="input-box-wrap">
+        <div class="input-label-row">
+          <label>비밀번호 확인</label>
+          <span class="point">&middot;</span>
+        </div>
+        <input type="password" id="floatingPasswordConfirm" class="custom-input" placeholder="비밀번호를 한번 더 입력하세요">
+      </div>
+
+      <div style="margin-bottom: 16px;"></div>
+
+      <div class="input-box-wrap">
+        <div class="input-label-row">
+          <label>이름</label>
+          <span class="point">&middot;</span>
+        </div>
+        <input type="text" id="floatingName" class="custom-input" placeholder="이름을 입력하세요">
+      </div>
+
+      <div class="input-box-wrap">
+        <div class="input-label-row">
+          <label>생년월일</label>
+          <span class="point">&middot;</span>
+        </div>
+        <input type="text" id="floatingBirth" class="custom-input" placeholder="예: 19990101" maxlength="8">
+      </div>
+
+      <div class="input-box-wrap">
+        <div class="input-label-row">
+          <label>휴대폰 번호</label>
+          <span class="point">&middot;</span>
+        </div>
+        <input type="text" id="floatingPhNum" class="custom-input" placeholder="-없이 숫자만 입력하세요" maxlength="11">
+      </div>
+
+    </div>
+    <div class="radio-section">
+      <span class="radio-label">성별</span>
+      <div class="radio-group">
+        <input type="radio" id="genderM" name="identityGender" value="M" checked>
+        <label for="genderM" style="margin-right: 10px;">남자</label>
+        <input type="radio" id="genderF" name="identityGender" value="F">
+        <label for="genderF">여자</label>
+      </div>
+
+      <span class="radio-label">국적</span>
+      <div class="radio-group">
+        <input type="radio" id="localK" name="foreigner" value="K" checked>
+        <label for="localK" style="margin-right: 10px;">내국인</label>
+        <input type="radio" id="localF" name="foreigner" value="F">
+        <label for="localF">외국인</label>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; width: 100%;">
+      <button type="button" onclick="history.back();" class="btn-cancel-custom">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <img src="imgs/checkBox/07080805.png" alt="<" style="width: 14px; height: auto;">
+          <span>취소</span>
+        </div>
+      </button>
+
+      <button type="button" id="btnSend" class="btn-submit-custom">
+        <span style="margin-left: 5px;">회원가입</span>
+        <img src="imgs/checkBox/07080947.png" alt=">" style="width: 14px; height: auto;">
+      </button>
+    </div>
+
+    <div class="bottom-links">
+      이미 계정이 있으신가요? <a href="login.html" style="color: yellowgreen; font-weight:700;">로그인하기</a>
+    </div>
+  </div>
+  </div>
+
+</body>
+
+</html>

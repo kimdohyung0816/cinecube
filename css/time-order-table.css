@@ -1,0 +1,281 @@
+.wrap {
+  width: 1200px;
+  margin: 40px auto;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.page-title + .tab-buttons {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.content {
+  display: flex;
+  gap: 60px;
+}
+
+/* 시간표 */
+.schedule-area {
+  flex: 1;
+  display: flex;
+  gap: 90px;
+  align-items: flex-start;
+}
+
+#dateTitle {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 30px 0 50px;
+  text-align: left;
+}
+
+#dateTitle span {
+  font-size: 14px;
+  color: #888;
+  margin-left: 6px;
+}
+
+.hall-table {
+  display: flex;
+  gap: 60px;
+}
+
+.hall {
+  width: 420px;
+}
+
+.hall h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #111;
+}
+
+/* 영화 카드 */
+.movie-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+}
+
+.movie-info-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.movie-time {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.movie-time span {
+  font-size: 12px;
+  color: #666;
+}
+
+.movie-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.movie-meta {
+  font-size: 12px;
+  color: #777;
+}
+
+/* 버튼 */
+.movie-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.movie-buttons button {
+  width: 100px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn-info {
+  background: #f8f9fa;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.btn-book {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111 !important;
+}
+
+.btn-book:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* 포스터 */
+.timetable-poster {
+  width: 72px;
+  height: 104px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timetable-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-placeholder-text {
+  display: none;
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+  padding: 6px;
+  line-height: 1.3;
+}
+
+.no-data {
+  color: #777;
+  font-size: 13px;
+  padding: 14px 0;
+}
+
+/* ===== 달력 ===== */
+.calendar-area{
+  width: 320px;
+  margin-top: 0;
+
+  position: sticky;
+  top: 100px;          
+  align-self: flex-start;
+  z-index: 10;
+}
+
+#monthTitle {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  text-align: left;
+}
+
+.calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 0 10px;
+  color: #777;
+  font-size: 14px;
+  font-weight: 600;
+}
+.calendar-week span { text-align: center; padding: 6px 0; }
+.calendar-week span:first-child { color: #ff4d4f; }
+
+/* 그리드 간격 */
+.calendar-grid{
+  --cal-row-gap: 6px;
+  --cal-col-gap: 12px;
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--cal-row-gap) var(--cal-col-gap);
+}
+
+/* 날짜 버튼 기본 */
+.calendar-day{
+  position: relative;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px; /* 기본은 둥글게(선택 원이 자연스러움) */
+  cursor: default;
+  font-size: 20px;
+  font-weight: 600;
+  color: #9aa0a6;
+  line-height: 44px;
+  text-align: center;
+  padding: 0;
+}
+
+.calendar-day.in-month { color:#222; }
+.calendar-day.out-month { color:#bdbdbd; }
+
+/* 범위 밖 비활성 */
+.calendar-day.disabled{
+  color:#cfcfcf;
+  pointer-events:none;
+}
+
+/* ===== 예시 핵심: 범위 바를 '한 덩어리'로 ===== */
+.calendar-day.range{
+  color:#111;
+}
+
+/* 연두 바(스트립) */
+.calendar-day.range::before{
+  content:"";
+  position:absolute;
+
+  /* 스트립 느낌: 위/아래 살짝 여백 */
+  top: 1px;
+  bottom: 1px;
+
+  /* 핵심: 좌우로 col-gap의 절반만큼 확장 -> 칸이 붙어 보임 */
+  left: calc(var(--cal-col-gap) / -2);
+  right: calc(var(--cal-col-gap) / -2);
+
+  background:#dff89a;
+  border-radius: 0;      /* 가운데는 각진 스트립 */
+  z-index:-2;
+}
+
+/* 스트립 시작/끝만 살짝 라운드 */
+.calendar-day.range.start::before{
+  left: 0;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+.calendar-day.range.end::before{
+  right: 0;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* ===== 선택(검은 원) ===== */
+.calendar-day.selected{
+  color:#fff;
+}
+.calendar-day.selected::after{
+  content:"";
+  position:absolute;
+  inset: 0;              /* 원은 꽉 차게 */
+  background:#111;
+  border-radius:999px;
+  z-index:-1;            /* 연두 바 위에 오게 */
+}
+

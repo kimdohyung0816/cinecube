@@ -1,0 +1,426 @@
+/* =========================
+   Cinecube NOW Timetable (isolated)
+   - only targets: .cc-now / #cc-date-strip (and .now area spacing)
+   - tuned to match real site spacing + typography
+   -  date bar width & list width are separated
+   ========================= */
+
+:root {
+  --cc-text: #111;
+  --cc-sub: #8f8f8f;
+  --cc-line: #ededed;
+  --cc-bg: #f4f4f4;
+  --cc-pill-line: #e6e6e6;
+  --cc-active: #2f2f2f;
+
+  /*  separate widths */
+  --cc-date-width: 1400px;
+  /* 날짜 선택 바(max-width) */
+  --cc-list-width: 1420px;
+  /* 영화 리스트 박스(max-width) */
+
+  /* wrap */
+  --cc-gutter: 40px;
+
+  /* tuning */
+  --cc-radius: 26px;
+  --cc-row-pad-y: 16px;
+  --cc-row-pad-x: 22px;
+
+  --cc-thumb: 61px;
+  --cc-title-size: 20px;
+  --cc-title-weight: 600;
+
+  --cc-pill-minw: 262px;
+  --cc-pill-py: 15px;
+  --cc-pill-px: 16px;
+}
+
+/*  NOW 섹션 부모(wrap) */
+.now .wrap {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--cc-gutter);
+}
+
+/*  섹션 타이틀 */
+.now .h2 {
+  max-width: var(--cc-date-width);
+  font-size: 40px;
+  font-weight: 600;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ===== 날짜 바 ===== */
+#cc-date-strip {
+  width: 100%;
+  max-width: var(--cc-date-width);
+  margin-left: auto;
+  margin-right: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  background: var(--cc-bg);
+  border-radius: 999px;
+
+  padding: 8px 8px;
+  margin-top: 10px;
+  margin-bottom: 28px;
+}
+
+#cc-date-strip .date {
+  border: 0;
+  background: transparent;
+
+  color: #bdbdbd;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  padding: 12px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#cc-date-strip .date.active {
+  background: var(--cc-active);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .10);
+  padding: 16px 20px;
+}
+
+/* ===== 전체 래퍼 ===== */
+.cc-now {
+  position: relative;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* 접힘/펼침 */
+.cc-now-clip {
+  width: 100%;
+  max-width: var(--cc-list-width);
+  margin-left: auto;
+  margin-right: auto;
+
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--cc-radius);
+  background: #fff;
+  border: 0;
+}
+
+.cc-now-clip.is-animating {
+  transition: height 840ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ===== 2컬럼 ===== */
+.cc-now-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+
+  background: #fff;
+  padding: 2px 0;
+}
+
+.cc-now-grid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  bottom: 18px;
+  width: 1px;
+  background: var(--cc-line);
+  transform: translateX(-0.5px);
+  pointer-events: none;
+  opacity: .9;
+}
+
+/* ===== 한 줄(아이템) ===== */
+.cc-now-item {
+  display: grid;
+  grid-template-columns: calc(var(--cc-thumb)) 1fr auto;
+  align-items: center;
+  gap: 14px;
+
+  padding: var(--cc-row-pad-y) var(--cc-row-pad-x);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cc-now-col .cc-now-item:last-child {
+  border-bottom: 0;
+}
+
+/* 썸네일 */
+.cc-now-thumb {
+  width: var(--cc-thumb);
+  height: var(--cc-thumb);
+  border-radius: 999px;
+  background: #e9e9e9;
+  overflow: hidden;
+}
+
+.cc-now-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 제목 + 등급 */
+.cc-now-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: var(--cc-title-size);
+  font-weight: var(--cc-title-weight);
+  letter-spacing: -0.03em;
+  color: var(--cc-text);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 등급 배지 */
+.cc-now-age {
+  flex: 0 0 auto;
+
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 4px;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+
+  background: #f2c94c;
+  /* 12 */
+  color: #fff;
+
+  /* 살짝 또렷하게 */
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .12);
+}
+
+.cc-now-age.all {
+  background: #2bb673;
+  color: #fff;
+}
+
+.cc-now-age.fifteen {
+  background: #f2994a;
+  color: #fff;
+}
+
+/* ===== 시간/좌석 pill ===== */
+.cc-now-pill {
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  border: 1px solid var(--cc-pill-line);
+  background: #fff;
+  border-radius: 999px;
+
+  padding: var(--cc-pill-py) var(--cc-pill-px);
+  min-width: var(--cc-pill-minw);
+
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #6a6a6a;
+
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+
+  /* button reset */
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.cc-now-pill:focus {
+  outline: none;
+}
+
+.cc-now-pill:hover,
+.cc-now-pill:focus-visible{
+  border-color:#111;
+  box-shadow: 0 14px 26px rgba(0,0,0,.08);
+  transform: translateY(-1px);
+}
+
+.cc-now-pill:hover span:nth-child(1),
+.cc-now-pill:focus-visible span:nth-child(1){
+  color: #111; 
+}
+
+
+
+/* 시작시간 강조 */
+.cc-now-pill span:nth-child(1) {
+  font-size: 18px;
+  font-weight: 799;
+  color: #666;
+  letter-spacing: -0.03em;
+}
+
+/* '-' 와 종료시간은 살짝 연하게 */
+.cc-now-pill span:nth-child(2),
+.cc-now-pill span:nth-child(3) {
+  font-size: 12px;
+  font-weight: 600;
+  color: #777;
+}
+
+/* 관(룸) 강조 */
+.cc-now-pill .room {
+  color: #9ad000;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+/* 잔여 좌석 강조 */
+.cc-now-pill .seat-now {
+  color: #e84a3a;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.cc-now-pill .seat-total {
+  color: #6a6a6a;
+  font-weight: 600;
+  margin-left: -20px;
+}
+
+/* ===== 3번째 줄부터 흐림 + 더보기 ===== */
+.cc-now-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 150px;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, .55) 45%,
+      rgba(255, 255, 255, .90) 75%,
+      #fff 100%);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+/* 더보기 버튼 */
+.cc-now-more {
+  position: absolute;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+
+  border: 1px solid #1f1f1f;
+  background: #fff;
+
+  border-radius: 10px;
+  padding: 10px 16px;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, .06);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  opacity: 0;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.cc-now-more-ico {
+  display: inline-block;
+  transform: translateY(1px);
+}
+
+.cc-now-clip.is-collapsed.has-more .cc-now-fade {
+  opacity: 1;
+}
+
+.cc-now-clip.is-collapsed.has-more .cc-now-more {
+  opacity: 1;
+}
+
+.cc-now-clip.is-expanded .cc-now-fade,
+.cc-now-clip.is-expanded .cc-now-more {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
+}
+
+.cc-now-item.is-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.cc-now-clip.is-expanded .cc-now-item.is-hidden {
+  animation: ccNowReveal 420ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes ccNowReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1020px) {
+  :root {
+    --cc-gutter: 20px;
+  }
+
+  #cc-date-strip {
+    padding: 12px 18px;
+  }
+
+  .cc-now-item {
+    padding: 18px 18px;
+  }
+
+  .cc-now-pill {
+    min-width: 240px;
+  }
+}
+
+@media (max-width: 860px) {
+  .cc-now-grid {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .cc-now-grid::before {
+    display: none;
+  }
+
+  .cc-now-pill {
+    min-width: 220px;
+  }
+}

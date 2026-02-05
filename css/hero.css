@@ -1,0 +1,345 @@
+/* =========================================================
+   hero.css (isolated)
+   - ONLY affects: #ccHeroDock subtree
+   - Keeps all original HERO behaviors (tabs/carousel/cards/controls/gauge/responsive)
+   ========================================================= */
+
+#ccHeroDock {
+  /* 전역 :root와 분리된 컴포넌트 전용 변수 */
+  --ccHD-text: var(--text, #111);
+  --ccHD-line: var(--line, rgba(0, 0, 0, .07));
+  --ccHD-radius: var(--radius, 28px);
+  --ccHD-lime: var(--lime, #BFE45C);
+  --ccHD-gap: 24px;
+  --ccHD-cardW: 360px;
+  margin-bottom: 100px;
+}
+
+/* ===== HERO Root ===== */
+#ccHeroDock.ccHeroDock {
+  padding: 18px 0 26px;
+}
+
+/* ===== Tabs ===== */
+#ccHeroDock .ccHeroDock__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 6px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+#ccHeroDock .ccHeroDock__tab {
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 500;
+  color: #a7a7a7;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#ccHeroDock .ccHeroDock__tab.is-active {
+  color: #fff;
+  background: #333;
+}
+
+/* ===== Carousel ===== */
+#ccHeroDock .ccHeroDock__carousel {
+  position: relative;
+  max-width: 100%;
+  padding: 10px 0 0;
+  z-index: 1;
+}
+
+#ccHeroDock {
+  --ccHD-gap: 24px;
+}
+
+#ccHeroDock .ccHeroDock__viewport {
+  overflow: hidden;
+  width: 100%;
+  margin: 0 auto;
+  cursor: grab;
+
+  /* 4장 + gap 4개로 viewport를 꽉 채우도록 카드 폭 자동 계산 */
+  --ccHD-cardW: calc((100% - (var(--ccHD-gap) * 4)) / 4);
+}
+
+#ccHeroDock.is-dragging {
+  user-select: none;
+}
+
+#ccHeroDock.is-dragging .ccHeroDock__viewport {
+  cursor: grabbing;
+}
+
+/* 드래그 중엔 게이지가 실시간으로 따라오게(transition 끔) */
+#ccHeroDock.is-dragging .ccHeroDock__gaugeFill {
+  transition: none;
+}
+
+#ccHeroDock .ccHeroDock__track {
+  display: flex;
+  gap: var(--ccHD-gap);
+  transition: transform 0.6s ease;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Card ===== */
+#ccHeroDock .ccHeroCard {
+  width: var(--ccHD-cardW);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* 기존 .poster-card.far 대응 */
+#ccHeroDock .ccHeroCard.is-far {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 기존 .poster-card.side / .side.dark 대응 */
+#ccHeroDock .ccHeroCard.is-side {
+  opacity: 1;
+  filter: none;
+}
+
+#ccHeroDock .ccHeroCard.is-side.is-dark {
+  opacity: .55;
+}
+
+#ccHeroDock .ccHeroCard__posterBox {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 382 / 547;
+  border-radius: var(--ccHD-radius);
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+#ccHeroDock .ccHeroCard__posterBox {
+  position: relative;
+  overflow: hidden;
+}
+
+#ccHeroDock .ccHeroCard__posterBox::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  pointer-events: none;
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, .55),
+      rgba(0, 0, 0, .25) 60%,
+      rgba(0, 0, 0, 0));
+}
+
+#ccHeroDock .ccHeroCard__posterBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== Badge ===== */
+#ccHeroDock .ccHeroCard__badge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 8px 10px;
+  border-radius: 999px;
+}
+
+/* ===== Poster actions overlay ===== */
+#ccHeroDock .ccHeroCard__actions {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+#ccHeroDock .ccHeroCard__actions {
+  z-index: 2;
+}
+
+#ccHeroDock .ccHeroCard__badge {
+  z-index: 2;
+}
+
+#ccHeroDock .ccHeroCard__btn {
+  font: inherit;
+  cursor: pointer;
+}
+
+#ccHeroDock .ccHeroCard__btn--ghost {
+  height: 56px;
+  padding: 0 35px;
+  border-radius: 999px;
+  border: 0.1px solid rgba(255, 255, 255);
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+#ccHeroDock .ccHeroCard__btn--lime {
+  height: 56px;
+  padding: 0 38px;
+  border-radius: 999px;
+  border: none;
+  background: var(--ccHD-lime);
+  color: #111;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+#ccHeroDock .ccHeroCard__arr {
+  font-weight: 900;
+  margin-left: 6px;
+}
+
+/* ===== Controls ===== */
+#ccHeroDock .ccHeroDock__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* Gauge */
+#ccHeroDock .ccHeroDock__gauge {
+  flex: none;
+  width: 65%;
+  height: 4px;
+  background: rgb(200, 200, 200);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#ccHeroDock .ccHeroDock__gaugeFill {
+  height: 100%;
+  width: 0%;
+  background: #000;
+  transition: width 0.3s ease;
+}
+
+/* Buttons row */
+#ccHeroDock .ccHeroDock__btnRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Arrow buttons */
+#ccHeroDock .ccHeroDock__arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--ccHD-line);
+  background: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* Pause button */
+#ccHeroDock .ccHeroDock__pause {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--ccHD-line);
+  background: #666666;
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* =========================================================
+   Responsive (원본 hero 반응형 기능 유지)
+   ========================================================= */
+
+/* 원본: @media (max-width: 1200px)에서 카드/포스터 높이 조정 */
+@media (max-width: 1200px) {
+  #ccHeroDock .ccHeroCard {
+    width: 320px;
+  }
+
+  #ccHeroDock .ccHeroCard__posterBox {
+    height: 470px;
+  }
+
+  /* 뷰포트는 5장 기준 계산이라 줄어든 카드 폭에 맞춰 조정 */
+  #ccHeroDock .ccHeroDock__viewport {
+    width: calc(320px * 4 + 24px * 4);
+  }
+}
+
+/* 원본: @media (max-width: 980px)에서 트랙 스크롤/side 카드 숨김 */
+@media (max-width: 980px) {
+  #ccHeroDock .ccHeroDock__viewport {
+    width: 100%;
+  }
+
+  #ccHeroDock .ccHeroDock__track {
+    padding: 0 18px;
+    justify-content: flex-start;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  #ccHeroDock .ccHeroCard {
+    scroll-snap-align: start;
+  }
+
+  /* 원본의 .poster-card.side { display:none } 역할 */
+  #ccHeroDock .ccHeroCard.is-side {
+    display: none;
+  }
+}
+
+#ccHeroDock.ccHeroDock--static .ccHeroDock__controls {
+  display: none;
+}
+
+#ccHeroDock.ccHeroDock--static .ccHeroDock__track {
+  justify-content: center;
+  /* 가운데 정렬 */
+  transform: none !important;
+  /* translateX 무효화 */
+}
+
+#ccHeroDock .ccHeroCard__btn--disabled,
+#ccHeroDock .ccHeroCard__btn:disabled {
+  opacity: .55;
+  cursor: default;
+  pointer-events: none;
+}

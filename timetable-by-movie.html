@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>영화별 시간표 - 씨네큐브</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/search.css" />
+  <link rel="stylesheet" href="css/booking-popup.css" />
+  <link rel="stylesheet" href="css/now-timetable.css" />
+  <link rel="stylesheet" href="css/timetable-by-movie.css" />
+  <link rel="stylesheet" href="css/timetable-tabs.css" />
+
+  <script src="js/now-timetable.js" defer></script>
+  <script src="js/movies-data.js" defer></script>
+  <script src="js/timetable-by-movie.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/timetable-tabs.js" defer></script>
+
+  <script src="js/layout.js" defer></script>
+  <script src="js/searchstyle.js" defer></script>
+  <script src="js/booking-window.js" defer></script>
+
+</head>
+
+<body>
+  <div id="layout-header"></div>
+
+
+  <div class="wrap tm-wrap">
+    <h1 class="page-title tm-page-title">상영시간표</h1>
+
+    <nav class="tt-tabs" aria-label="시간표 탭">
+      <a class="tt-tab" href="timetable-by-movie.html" data-tab="byMovie">영화별 시간표</a>
+      <a class="tt-tab" href="timetable.html" data-tab="byDate">날짜별 시간표</a>
+    </nav>
+
+    <div class="tm-layout">
+      <section class="tm-left">
+        <h2 id="dateTitle" class="tm-date"></h2>
+
+        <ul id="movieList" class="tm-list"></ul>
+        <p id="noMovie" class="tm-empty" style="display:none;">상영 정보가 없습니다.</p>
+      </section>
+
+      <aside class="calendar-area">
+        <h3 id="monthTitle"></h3>
+
+        <div class="calendar-week">
+          <span>일</span><span>월</span><span>화</span>
+          <span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+
+        <div id="calendar" class="calendar-grid"></div>
+
+        <div class="cal-legend">
+          <span class="cal-dot"></span>
+          <span class="cal-text">예매 가능</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+
+
+  <div id="layout-footer"></div>
+
+
+
+  <div id="booking-modal-mount"></div>
+</body>
+
+</html>

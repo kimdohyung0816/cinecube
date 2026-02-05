@@ -1,0 +1,491 @@
+/* --- 기존 코드 유지 (로그인 UI) --- */
+h1 {
+    letter-spacing: 0;
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+body {
+    margin: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+}
+
+.loginUI {
+    width: 25%;
+    min-width: 280px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+}
+
+.loginID,
+.loginPW {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    display: inline-block;
+    background-color: white;
+    margin: 8px 0;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    transition: border-color 0.5s ease;
+}
+
+.loginID label small,
+.loginPW label small {
+    color: #888;
+}
+
+.loginID label,
+.loginPW label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.id,
+.pw {
+    border: none;
+    background-color: transparent;
+    width: 100%;
+    font-size: 14px;
+}
+
+.id:focus,
+.pw:focus {
+    outline: none;
+}
+
+.id::placeholder,
+.pw::placeholder {
+    color: #888;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.loginID:focus-within,
+.loginPW:focus-within {
+    background-color: white;
+    border-color: black;
+}
+
+.remember-wrap {
+    text-align: left;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+}
+
+#idremember {
+    display: none;
+}
+
+.remember-wrap label {
+    position: relative;
+    padding-left: 28px;
+    font-size: 14px;
+    color: #888;
+    cursor: pointer;
+    display: inline-block;
+    line-height: 20px;
+    user-select: none;
+}
+
+.remember-wrap label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-image: url('../imgs/checkBox/07070853.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+#idremember:checked+label::before {
+    background-image: url('../imgs/checkBox/07070853_on.png');
+}
+
+#idremember:checked+label {
+    color: black;
+}
+
+.button {
+    padding: 18px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 17px;
+}
+
+.error-message {
+    color: red;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.find_wrap {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.find_wrap li {
+    color: #888;
+}
+
+.find_wrap li a {
+    text-decoration: none;
+    color: #888;
+}
+
+.find_wrap li::after {
+    content: "|";
+    margin-left: 10px;
+    font-size: 12px;
+    color: #eee;
+}
+
+.find_wrap li:last-child::after {
+    content: "";
+}
+
+.signup-link {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: black;
+    background-color: #e9e9e9;
+    padding: 18px 0;
+    width: 100%;
+    border-radius: 8px;
+    font-weight: bold;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.oauthLogin_Section {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 30px 0;
+}
+
+.oauthLogin_Section div img {
+    width: 44px;
+    cursor: pointer;
+}
+
+/* --- 푸터 스타일 --- */
+footer {
+    background-color: #f8f8f8;
+    padding: 60px 0 100px 0;
+    border-top: 1px solid #eee;
+    text-align: left;
+}
+
+.footer-inner {
+    width: 95%;
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.footer-logo-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+    margin-bottom: 35px;
+    display: inline-block;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+}
+
+.footer-logo-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.footer-links {
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 30px;
+    font-size: 14px;
+}
+
+.footer-info p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #999;
+    line-height: 1.6;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.family-sites {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-sns {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-sns img {
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+}
+
+.copyright {
+    margin-top: 40px;
+    color: #bbb;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.fixed-btn-wrap {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.f-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+.f-icon.bg-fill {
+    background-color: yellowgreen;
+}
+
+.f-icon.bg-white {
+    background-color: #fff;
+    border: 1px solid #eee;
+}
+
+.f-icon img {
+    width: 20px;
+    height: auto;
+    display: block;
+}
+
+.f-icon.bg-white img {
+    width: 50px;
+}
+
+/* --- 커스텀 셀렉트 수정 로직 --- */
+.custom-select-container {
+    position: relative;
+    width: 200px;
+    margin-bottom: 10px;
+    font-family: 'Pretendard', sans-serif;
+    text-align: left;
+}
+
+.select-button {
+    /* font-weight: bold; */
+    width: 100%;
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background: #eee;
+    color: #888;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.options-wrapper {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    z-index: 1000;
+}
+
+.custom-select-container.active .options-wrapper {
+    display: block;
+}
+
+.option-item {
+    padding: 8px 15px;
+    font-size: 13px;
+    cursor: pointer;
+    background: white;
+    color: #888;
+    text-align: left;
+}
+
+/* 1. 기본 타이틀: 배경 #888, 화이트 */
+.option-item.fixed-title {
+    background-color: #888;
+    color: white;
+    cursor: default;
+}
+
+/* 2. [수정] 마우스가 타이틀 박스 본인에게 올라왔을 때 (색상 변화 방지) */
+.option-item.fixed-title:hover {
+    background-color: #888 !important;
+    color: white !important;
+}
+
+/* 3. [수정] 리스트 전체에 마우스가 진입하여 JS로 .hovered가 붙은 경우 */
+/* 타이틀은 흰색/검정으로 변하며, 타이틀에 마우스를 다시 올려도 이 상태 유지 */
+.options-wrapper.hovered .option-item.fixed-title {
+    background-color: white !important;
+    color: black !important;
+}
+
+/* 4. 다른 옵션들 호버 스타일 */
+.option-item:not(.fixed-title):hover {
+    background-color: rgb(42, 95, 255) !important;
+    color: white !important;
+}
+
+/* 마우스가 떠나도 파란색 배경과 흰색 글자를 유지시키기 위한 클래스 */
+.option-item.selected-hover {
+    background-color: rgb(42, 95, 255) !important;
+    color: white !important;
+}
+
+/* 커스텀 셀렉트 컨테이너 */
+.custom-select-container {
+    position: relative;
+    width: 200px;
+    margin-bottom: 10px;
+    font-family: 'Pretendard', sans-serif;
+    text-align: left;
+}
+
+/* 메인 버튼 스타일 */
+.select-button {
+    font-weight: bold;
+    width: 100%;
+    padding: 8px 15px;
+    border: 0.01cm solid #888;
+    border-radius: 10px;
+    background: #eee;
+    color: #888;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 옵션 리스트 박스 (위로 열림) */
+.options-wrapper {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 0.01cm solid #888;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    z-index: 1000;
+}
+
+/* 활성화 시 표시 */
+.custom-select-container.active .options-wrapper {
+    display: block;
+}
+
+/* 개별 옵션 아이템 */
+.option-item {
+    padding: 8px 15px;
+    font-size: 13px;
+    cursor: pointer;
+    background: white;
+    color: #888;
+}
+
+/* [상단 고정 타이틀] 기본: 배경 #888, 글자 화이트 */
+.option-item.fixed-title {
+    background-color: darkgray !important;
+    /* 강제 고정 */
+    color: white !important;
+    /* 강제 고정 */
+    cursor: default;
+}
+
+/* [수정된 로직] 
+   마우스가 리스트(wrapper)에는 들어왔지만, 
+   동시에 타이틀(.fixed-title) 위에 있지는 않을 때만 타이틀 색상을 변경 */
+.options-wrapper:hover .option-item.fixed-title:not(:hover) {
+    background-color: white !important;
+    color: black !important;
+}
+
+/* [호버 상태] 마우스가 직접 올라간 일반 옵션은 블루/화이트글자로 변경 */
+.option-item:not(.fixed-title):hover {
+    background-color: rgb(42, 95, 255) !important;
+    color: white !important;
+    font-weight: 500;
+}
+
+.family-sites select{
+  width: 160px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  padding: 0 12px;
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>씨네큐브</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <!--  추가(내 작업 파일 분리) -->
+  <link rel="stylesheet" href="css/now-timetable.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/home-lower.css" />
+  <link rel="stylesheet" href="css/home-event.css" />
+  <link rel="stylesheet" href="css/search.css" />
+  <script src="js/now-timetable.js" defer></script>
+
+  <!--  예매 팝업(hover + modal) -->
+  <link rel="stylesheet" href="css/booking-popup.css" />
+  <script src="js/booking.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/home-event.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/searchstyle.js" defer></script>
+  <script src="js/booking-window.js" defer></script>
+
+</head>
+
+<body>
+  <!-- ===== Header ===== -->
+  <div id="layout-header"></div>
+
+  <!-- ===== Main ===== -->
+  <main>
+    <section class="ccHeroDock" id="ccHeroDock">
+      <div class="ccHeroDock__tabs" id="ccHeroDockTabs">
+        <button class="ccHeroDock__tab is-active" type="button">현재 상영작</button>
+        <button class="ccHeroDock__tab" type="button">상영 예정작</button>
+      </div>
+
+      <div class="ccHeroDock__carousel" id="ccHeroDockCarousel">
+        <div class="ccHeroDock__viewport" id="ccHeroDockViewport">
+          <div class="ccHeroDock__track" id="ccHeroDockTrack">
+          </div>
+        </div>
+
+        <!-- 컨트롤 영역 -->
+        <div class="ccHeroDock__controls" id="ccHeroDockControls">
+          <div class="ccHeroDock__gauge" aria-hidden="true">
+            <div class="ccHeroDock__gaugeFill" id="ccHeroDockGaugeFill"></div>
+          </div>
+
+          <div class="ccHeroDock__btnRow">
+            <button class="ccHeroDock__arrow ccHeroDock__arrow--left" type="button" aria-label="이전">‹</button>
+            <button class="ccHeroDock__arrow ccHeroDock__arrow--right" type="button" aria-label="다음">›</button>
+            <button class="ccHeroDock__pause" type="button" aria-label="일시정지">II</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== 지금 바로 볼 수 있는 영화(시간표 카드) ===== -->
+    <section class="now">
+      <div class="wrap">
+        <h2 class="h2">지금 바로 볼 수 있는 영화! <span class="chev">›</span></h2>
+
+        <div class="date-strip" id="cc-date-strip"></div>
+
+        <div class="cc-now" id="cc-now">
+          <div class="cc-now-clip is-collapsed" id="cc-now-clip">
+            <div class="cc-now-grid" id="cc-now-grid">
+              <div class="cc-now-col" data-col="left"></div>
+              <div class="cc-now-col" data-col="right"></div>
+            </div>
+
+            <div class="cc-now-fade" aria-hidden="true"></div>
+
+            <button class="cc-now-more" type="button" id="cc-now-more">
+              더보기 <span class="cc-now-more-ico">▾</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="cc-home-event">
+      <div class="cc-home-event__inner">
+        <div class="cc-home-event__head">
+          <h2 class="cc-lower__title">이벤트 <span>›</span></h2>
+        </div>
+
+        <div class="cc-home-event__grid">
+          <!-- LEFT: 이벤트 배너/슬라이드 -->
+          <div class="cc-ev">
+            <button class="cc-ev__arrow left" type="button" aria-label="이전" id="ccEvPrev">‹</button>
+            <button class="cc-ev__arrow right" type="button" aria-label="다음" id="ccEvNext">›</button>
+
+            <div class="cc-ev__content">
+              <div class="cc-ev__text">
+                <div class="cc-ev__pill" id="ccEvPill">진행중인 이벤트</div>
+                <div class="cc-ev__title" id="ccEvTitle">&lt;슈퍼 해피 포에버&gt; 세미나 뱃지 상영회</div>
+                <div class="cc-ev__date" id="ccEvDate">2026-01-12 ~ 2026-01-17</div>
+
+                <button class="cc-ev__go" type="button" id="ccEvGo" aria-label="이벤트 바로가기">→</button>
+              </div>
+
+              <div class="cc-ev__art">
+                <div class="cc-ev__stack">
+                  <img class="stack s2" id="ccEvStack2" src="imgs/home_event/event_01_stack2.png" alt="" />
+                  <img class="stack s1" id="ccEvStack1" src="imgs/home_event/event_01_stack1.png" alt="" />
+                  <img class="main" id="ccEvMain" src="imgs/home_event/event_01_main.png" alt="이벤트 포스터" />
+                </div>
+
+                <div class="cc-ev__dots" id="ccEvDots" aria-label="이벤트 슬라이드 선택">
+                  <!-- JS가 dot 생성 -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: 3개 버튼 -->
+          <div class="cc-ev-side">
+            <a class="cc-ev-side__btn lime" href="#" id="ccEvBtnOnsite">
+              <span class="cc-ev-side__ic">
+                <img src="imgs/home_event/icon_on_site.png" alt="" />
+              </span>
+              <span class="cc-ev-side__txt">현장이벤트</span>
+            </a>
+
+            <a class="cc-ev-side__btn lime" href="#" id="ccEvBtnPreview">
+              <span class="cc-ev-side__ic">
+                <img src="imgs/home_event/icon_preview.png" alt="" />
+              </span>
+              <span class="cc-ev-side__txt">시사회</span>
+            </a>
+
+            <a class="cc-ev-side__btn gray" href="#" id="ccEvBtnCinetalk">
+              <span class="cc-ev-side__ic">
+                <img src="imgs/home_event/icon_cinetalk.png" alt="" />
+              </span>
+              <span class="cc-ev-side__txt">씨네토크</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 아래 공지사항 3개 -->
+        <div class="cc-home-notice">
+          <a class="cc-home-notice__label" href="#">공지사항 <span>›</span></a>
+
+          <a class="cc-home-notice__item" href="#">
+            씨네큐브 신규 앱 런칭 및 서비스 전환 안내
+            <span class="cc-home-notice__date">2026.01.07</span>
+          </a>
+
+          <a class="cc-home-notice__item" href="#">
+            더욱 편리해진 회원 생일 혜택! 생일쿠폰 발급 안내
+            <span class="cc-home-notice__date">2025.11.07</span>
+          </a>
+
+          <a class="cc-home-notice__item" href="#">
+            씨네큐브 발권업무 아르바이트 모집
+            <span class="cc-home-notice__date">2026.01.14</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- =========================
+     HOME LOWER (이용안내/혜택)
+     "바로 볼 수 있는 영화" 아래에 추가/교체
+========================= -->
+    <section class="cc-lower" id="cc-lower">
+      <div class="cc-lower__inner">
+        <div class="cc-lower__head">
+          <h2 class="cc-lower__title">이용안내 <span aria-hidden="true">›</span></h2>
+        </div>
+
+        <div class="cc-lower__grid">
+          <!-- LEFT: 이용안내 카드 8개 -->
+          <div class="cc-lower__left">
+            <div class="cc-guide">
+              <a class="cc-guide__item" href="#" data-link="booking">
+                <img src="imgs/home/guide-booking.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">예매안내</span>
+              </a>
+
+              <a class="cc-guide__item" href="#" data-link="group">
+                <img src="imgs/home/guide-group.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">단체관람문의</span>
+              </a>
+
+              <a class="cc-guide__item" href="#" data-link="membership">
+                <img src="imgs/home/guide-membership.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">멤버십가이드</span>
+              </a>
+
+              <a class="cc-guide__item" href="#" data-link="point">
+                <img src="imgs/home/guide-point.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">보유포인트</span>
+              </a>
+
+              <a class="cc-guide__item" href="#" data-link="way">
+                <img src="imgs/home/guide-way.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">오시는 길</span>
+              </a>
+
+              <a class="cc-guide__item" href="#" data-link="parking">
+                <img src="imgs/home/guide-parking.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">주차안내</span>
+              </a>
+
+              <a class="cc-guide__item" href="#" data-link="1on1">
+                <img src="imgs/home/guide-1on1.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">1:1문의</span>
+              </a>
+
+              <a class="cc-guide__item" href="#" data-link="faq">
+                <img src="imgs/home/guide-faq.png" alt="" class="cc-guide__ic">
+                <span class="cc-guide__txt">FAQ</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- MID: VIP Benefit + 문의 -->
+          <div class="cc-lower__mid">
+            <div class="cc-vip">
+              <div class="cc-vip__top">
+                <div class="cc-vip__title">VIP Benefit</div>
+                <div class="cc-vip__sub">VIP 등급 회원은 다양한 혜택을 가질 수 있습니다</div>
+              </div>
+
+              <div class="cc-vip__cards">
+                <a class="cc-vip__card" href="#" data-vip="ticket">
+                  <span class="cc-vip__badge">
+                    <img src="imgs/home/vip-ticket.png" alt="">
+                  </span>
+                  <span class="cc-vip__label">무료<br>관람권</span>
+                </a>
+
+                <a class="cc-vip__card" href="#" data-vip="discount">
+                  <span class="cc-vip__badge">
+                    <img src="imgs/home/vip-discount.png" alt="">
+                  </span>
+                  <span class="cc-vip__label">영화<br>할인권</span>
+                </a>
+
+                <a class="cc-vip__card" href="#" data-vip="drink">
+                  <span class="cc-vip__badge">
+                    <img src="imgs/home/vip-drink.png" alt="">
+                  </span>
+                  <span class="cc-vip__label">음료<br>할인</span>
+                </a>
+
+                <a class="cc-vip__card" href="#" data-vip="10k">
+                  <span class="cc-vip__badge">
+                    <img src="imgs/home/vip-10k.png" alt="">
+                  </span>
+                  <span class="cc-vip__label">1만원<br>이용권</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="cc-call">
+              <div class="cc-call__left">
+                <div class="cc-call__k">문의 <span aria-hidden="true">›</span></div>
+                <div class="cc-call__mail">cinecube@tcast.tv</div>
+              </div>
+              <div class="cc-call__num">02) 2002-7776</div>
+            </div>
+          </div>
+
+          <!-- RIGHT: 소개 + 앱다운로드 -->
+          <div class="cc-lower__right">
+            <div class="cc-intro">
+              <div class="cc-intro__tag">예술영화관의 대표브랜드</div>
+              <div class="cc-intro__title">씨네큐브 소개</div>
+              <div class="cc-intro__desc">
+                씨네큐브는 늘 그래왔듯이 조용하고 묵묵히<br>
+                예술영화관으로서의 자리를 지켜왔습니다.
+              </div>
+              <div class="cc-intro__img">
+                <img src="imgs/home/intro.png" alt="씨네큐브 소개">
+              </div>
+            </div>
+
+            <div class="cc-app">
+              <div class="cc-app__title">App Download</div>
+              <div class="cc-app__desc">새로운 씨네큐브 앱에서 예매와 다양한 혜택도 알아보세요</div>
+
+              <div class="cc-app__box">
+                <div class="cc-app__qr">
+                  <img src="imgs/home/qr-google.png" alt="Google Play QR">
+                  <a class="cc-app__btn" href="#" data-store="google">Google Play</a>
+                </div>
+
+                <div class="cc-app__qr">
+                  <img src="imgs/home/qr-apple.png" alt="App Store QR">
+                  <a class="cc-app__btn" href="#" data-store="apple">App Store</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <div id="layout-footer"></div>
+
+  <script>
+    // index.html 내부 <script> 부분
+    document.addEventListener('DOMContentLoaded', function () {
+      const btnLogin = document.getElementById('btnLogin'); // 헤더의 로그인 버튼 ID
+
+      // 1. 로그인 상태 확인 (세션에 데이터가 있는지)
+      const currentUser = sessionStorage.getItem('currentUser');
+
+      if (!btnLogin) return;
+
+      if (currentUser) {
+        // --- 로그인 상태일 때 ---
+        const user = JSON.parse(currentUser);
+        btnLogin.textContent = "로그아웃";
+
+        // 로그아웃 클릭 이벤트 설정
+        btnLogin.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (confirm("로그아웃 하시겠습니까?")) {
+            sessionStorage.removeItem('currentUser'); // 세션 삭제
+            alert("로그아웃 되었습니다.");
+            location.reload(); // 페이지 새로고침하여 '로그인' 버튼으로 복구
+          }
+        });
+      } else {
+        // --- 로그아웃 상태일 때 ---
+        btnLogin.textContent = "로그인";
+        btnLogin.addEventListener('click', function () {
+          window.location.href = "login.html";
+        });
+      }
+    });
+  </script>
+  <!--  예매 팝업 마운트(booking.html fragment가 여기에 삽입됨) -->
+  <div id="booking-modal-mount"></div>
+
+</body>
+
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마이페이지 - 씨네큐브</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/mypage.css" />
+  <link rel="stylesheet" href="css/search.css" />
+
+  <link rel="stylesheet" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script src="js/mypage.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/searchstyle.js" defer></script>
+  <script src="js/booking-window.js" defer></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const currentUserData = sessionStorage.getItem("currentUser");
+
+      if (!currentUserData) {
+        alert("로그인이 필요한 페이지입니다.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const user = JSON.parse(currentUserData);
+      updateDisplay(user);
+
+      const editForm = document.getElementById('editUserInfoForm');
+      if (editForm) {
+        editForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          saveUserInfo();
+        });
+      }
+
+      // 헤더의 로그인/로그아웃 버튼(btnLogin) 처리(텍스트 변경/confirm/logout)는 layout.js에서만 담당하도록 통일
+      // 이 페이지에서 btnLogin에 addEventListener를 추가하지 않음(중복 confirm 방지)
+    });
+
+    function updateDisplay(user) {
+      const nameEl = document.getElementById("userName");
+      const idEl = document.getElementById("userId");
+      if (nameEl) nameEl.innerText = user.name;
+      if (idEl) idEl.innerText = user.id;
+    }
+
+    function openEditModal() {
+      const modal = document.getElementById('editModal');
+      const userStr = sessionStorage.getItem("currentUser");
+      const user = userStr ? JSON.parse(userStr) : null;
+
+      if (user) {
+        const n = document.getElementById('editName');
+        const p = document.getElementById('editPhone');
+        if (n) n.value = user.name || "";
+        if (p) p.value = user.phone || "";
+      }
+
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById('editModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function saveUserInfo() {
+      const nameInput = document.getElementById('editName');
+      const phoneInput = document.getElementById('editPhone');
+      const pwInput = document.getElementById('editPw');
+
+      const newName = nameInput ? nameInput.value.trim() : "";
+      const newPhone = phoneInput ? phoneInput.value.trim() : "";
+      const newPw = pwInput ? pwInput.value.trim() : "";
+
+      const currentUserStr = sessionStorage.getItem("currentUser");
+      if (!currentUserStr) {
+        alert("로그인 정보가 없습니다.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      let currentUser = JSON.parse(currentUserStr);
+      let allUsers = JSON.parse(localStorage.getItem("users") || "[]");
+
+      const userIndex = allUsers.findIndex(u => u.id === currentUser.id);
+
+      if (userIndex !== -1) {
+        allUsers[userIndex].name = newName;
+        allUsers[userIndex].phone = newPhone;
+
+        if (newPw !== "") {
+          allUsers[userIndex].password = newPw;
+        }
+
+        localStorage.setItem("users", JSON.stringify(allUsers));
+        sessionStorage.setItem("currentUser", JSON.stringify(allUsers[userIndex]));
+
+        updateDisplay(allUsers[userIndex]);
+
+        alert("회원정보가 성공적으로 수정되었습니다.");
+        closeEditModal();
+      } else {
+        alert("회원 정보를 찾을 수 없습니다.");
+      }
+    }
+
+    function logout() {
+      if (confirm("로그아웃 하시겠습니까?")) {
+        sessionStorage.removeItem("currentUser");
+        alert("로그아웃 되었습니다.");
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div id="layout-header"></div>
+
+  <main class="mypage-body">
+    <div class="mypage-wrap">
+
+      <section class="profile-card">
+        <div class="profile-info">
+          <div class="user-avatar">
+            <img src="imgs/icon/user_default.png" alt="User"
+              onerror="this.src='https://cdn-icons-png.flaticon.com/512/847/847969.png'">
+          </div>
+
+          <div class="user-text">
+            <h2 class="greeting">반갑습니다,<br><span id="userName">회원</span>님!</h2>
+            <p class="user-id">아이디: <span id="userId">-</span></p>
+            <div class="user-badge">GENERAL MEMBER</div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-label">CUBE 포인트</div>
+            <div class="stat-value">0 P</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">할인쿠폰</div>
+            <div class="stat-value">0 장</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">관람권</div>
+            <div class="stat-value">0 장</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-area">
+        <div class="section-head">
+          <h3 class="section-title">예매 내역</h3>
+          <a href="#" class="more-link">더보기 +</a>
+        </div>
+
+        <div class="rb-toolbar">
+          <div class="rb-count">
+            총 <span id="rbCount">0</span>건
+          </div>
+
+          <div class="rb-controls">
+            <div class="rb-filter-wrap">
+              <select id="rbPeriod" class="rb-filter" aria-label="예매 내역 필터">
+                <option value="all">전체</option>
+                <option value="paid">예매완료</option>
+                <option value="canceled">예매취소</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <ul id="recentBookingList" class="rb-list"></ul>
+
+        <div class="no-data-box" id="noBookingBox">
+          <p>예매한 내역이 없습니다.</p>
+          <a href="booking.html" class="btn-go-book">영화 예매하러 가기</a>
+        </div>
+      </section>
+
+      <section class="section-area">
+        <h3 class="section-title">MY 메뉴</h3>
+        <div class="menu-grid">
+          <a href="#" class="menu-item" onclick="openEditModal()">
+            <div class="menu-icon">✏️</div>
+            <div class="menu-text">회원정보 수정</div>
+          </a>
+          <a href="#" class="menu-item">
+            <div class="menu-icon">🎁</div>
+            <div class="menu-text">이벤트 응모내역</div>
+          </a>
+          <a href="#" class="menu-item">
+            <div class="menu-icon">❤️</div>
+            <div class="menu-text">보고싶은 영화</div>
+          </a>
+          <a href="#" class="menu-item">
+            <div class="menu-icon">💬</div>
+            <div class="menu-text">1:1 문의내역</div>
+          </a>
+        </div>
+      </section>
+
+      <div class="logout-area">
+        <button class="btn-logout" onclick="logout()">로그아웃</button>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <div class="mypage-tabs">
+    <button class="hero-tab">예매 내역</button>
+    <button class="hero-tab">취소 내역</button>
+    <button class="hero-tab">나의 문의</button>
+    <button class="hero-tab" id="editUserInfoBtn" onclick="openEditModal()">회원정보 수정</button>
+  </div>
+
+  <div id="editModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>회원정보 수정</h3>
+        <button class="close-modal" onclick="closeEditModal()">&times;</button>
+      </div>
+
+      <form id="editUserInfoForm">
+        <div class="input-group">
+          <label for="editName">이름</label>
+          <input type="text" id="editName" required>
+        </div>
+
+        <div class="input-group">
+          <label for="editPhone">연락처</label>
+          <input type="tel" id="editPhone" placeholder="01000000000">
+        </div>
+
+        <div class="input-group">
+          <label for="editPw">새 비밀번호 (변경 시 입력)</label>
+          <input type="password" id="editPw" placeholder="새로운 비밀번호">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeEditModal()">취소</button>
+          <button type="submit" class="btn-save">수정완료</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="rbDetailModal" class="rb-modal" aria-hidden="true">
+    <div class="rb-modal__backdrop" data-close></div>
+
+    <div class="rb-modal__panel" role="dialog" aria-modal="true" aria-labelledby="rbModalTitle">
+      <div class="rb-modal__head">
+        <h4 id="rbModalTitle" class="rb-modal__title">예매 상세</h4>
+        <button type="button" class="rb-modal__close" data-close>닫기</button>
+      </div>
+
+      <div id="rbModalBody" class="rb-modal__body"></div>
+    </div>
+  </div>
+</body>
+
+</html>

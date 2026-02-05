@@ -1,0 +1,458 @@
+.tm-wrap {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 18px;
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.tm-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.tm-page-title {
+  margin-bottom: 20px;
+}
+
+.tm-page-title+.tt-tabs {
+  margin-top: 0;
+}
+
+/* ===== 왼쪽===== */
+.tm-left {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 날짜 타이틀 */
+.tm-date {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 34px;
+  text-align: left;
+}
+
+.tm-date span {
+  font-size: 14px;
+  color: #888;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+/* 리스트 간격 */
+.tm-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+/* 왼쪽 점 */
+.tm-item {
+  position: relative;
+  padding-left: 22px;
+}
+
+.tm-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #111;
+}
+
+/* 영화 한 덩어리: (정보) + (포스터) 를 2열로 */
+.tm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 44px;
+  align-items: start;
+}
+
+/* 상단 헤더(제목/나이 + 버튼) */
+.tm-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+
+/* 영화 제목 */
+.tm-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tm-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 연령 배지 */
+.tm-age {
+  flex: 0 0 auto;
+
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 4px;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+
+  background: #f2c94c;
+  color: #fff;
+
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .12);
+}
+
+.tm-age.all {
+  background: #2bb673;
+  color: #fff;
+}
+
+.tm-age.fifteen {
+  background: #f2994a;
+  color: #fff;
+}
+
+/* 영화정보 버튼 */
+.tm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #e5e5e5;
+  background: #f3f3f3;
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tm-btn:hover {
+  background: #ededed;
+}
+
+/* ===== 회차 pill ===== */
+.tm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+
+
+/* ===== 포스터 ===== */
+.tm-poster {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.tm-poster img {
+  width: 280px;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .14);
+  display: block;
+}
+
+/* 반응형 */
+@media (max-width: 1100px) {
+  .tm-wrap {
+    width: min(1200px, calc(100% - 36px));
+  }
+
+  .tm-layout {
+    gap: 44px;
+  }
+
+  .calendar-area {
+    width: 300px;
+  }
+
+  .tm-row {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .tm-poster img {
+    width: 250px;
+  }
+}
+
+@media (max-width: 860px) {
+  .tm-layout {
+    flex-direction: column;
+  }
+
+  .calendar-area {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .tm-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tm-poster {
+    justify-content: flex-start;
+  }
+}
+
+/* 빈 상태 */
+.tm-empty {
+  color: #777;
+  font-size: 14px;
+  padding: 18px 0;
+}
+
+/* ===== 달력 ===== */
+.calendar-area {
+  width: 320px;
+  margin-top: 0;
+  margin-left: 20px;
+
+  position: sticky;
+  top: 10px;
+  align-self: flex-start;
+  z-index: 10;
+}
+
+#monthTitle {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  text-align: left;
+}
+
+.calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 0 10px;
+  color: #777;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.calendar-week span {
+  text-align: center;
+  padding: 6px 0;
+}
+
+.calendar-week span:first-child {
+  color: #ff4d4f;
+}
+
+.calendar-grid {
+  --cal-row-gap: 6px;
+  --cal-col-gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--cal-row-gap) var(--cal-col-gap);
+}
+
+.calendar-day {
+  position: relative;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  cursor: default;
+  font-size: 20px;
+  font-weight: 600;
+  color: #9aa0a6;
+  line-height: 44px;
+  text-align: center;
+  padding: 0;
+}
+
+.calendar-day.in-month {
+  color: #222;
+}
+
+.calendar-day.out-month {
+  color: #bdbdbd;
+}
+
+.calendar-day.disabled {
+  color: #cfcfcf;
+  pointer-events: none;
+}
+
+.calendar-day.range {
+  color: #111;
+}
+
+.calendar-day.range::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: calc(var(--cal-col-gap) / -2);
+  right: calc(var(--cal-col-gap) / -2);
+  background: #dff89a;
+  border-radius: 0;
+  z-index: -2;
+}
+
+.calendar-day.range.start::before {
+  left: 0;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.calendar-day.range.end::before {
+  right: 0;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.calendar-day.selected {
+  color: #fff;
+}
+
+.calendar-day.selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #111;
+  border-radius: 999px;
+  z-index: -1;
+}
+
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: #777;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cal-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #dff89a;
+}
+
+.tm-pills .cc-now-pill {
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  border: 1px solid var(--cc-pill-line);
+  background: #fff;
+  border-radius: 999px;
+
+  padding: var(--cc-pill-py) var(--cc-pill-px);
+  min-width: var(--cc-pill-minw);
+
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #6a6a6a;
+
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+
+  /* button reset */
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.tm-pills .cc-now-pill:focus {
+  outline: none;
+}
+
+.tm-pills .cc-now-pill:hover,
+.tm-pills .cc-now-pill:focus-visible {
+  border-color: #111;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, .08);
+  transform: translateY(-1px);
+}
+
+.tm-pills .cc-now-pill:hover span:nth-child(1),
+.tm-pills .cc-now-pill:focus-visible span:nth-child(1) {
+  color: #111;
+}
+
+/* 시작시간 강조 */
+.tm-pills .cc-now-pill span:nth-child(1) {
+  font-size: 18px;
+  font-weight: 799;
+  color: #666;
+  letter-spacing: -0.03em;
+}
+
+/* '-' 와 종료시간은 살짝 연하게 */
+.tm-pills .cc-now-pill span:nth-child(2),
+.tm-pills .cc-now-pill span:nth-child(3) {
+  font-size: 12px;
+  font-weight: 600;
+  color: #777;
+}
+
+/* 관(룸) 강조 */
+.tm-pills .cc-now-pill .room {
+  color: #9ad000;
+  font-weight: 500;
+  margin-left: 8px;
+  margin-bottom: 4px;
+}
+
+/* 잔여 좌석 강조 */
+.tm-pills .cc-now-pill .seat-now {
+  color: #e84a3a;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+.tm-pills .cc-now-pill .seat-total {
+  color: #6a6a6a;
+  font-weight: 600;
+  margin-left: -20px;
+  margin-bottom: 4px;
+}
+

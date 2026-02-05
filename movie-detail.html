@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <title>영화 상세</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="css/movie-detail.css">
+    <link rel="stylesheet" href="css/share-modal.css" />
+
+    <script src="js/share-modal.js" defer></script>
+    <script src="js/now-timetable.js" defer></script>
+    <script src="js/movies-data.js" defer></script>
+    <script src="js/movies.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/searchstyle.js" defer></script>
+    <script src="js/booking-window.js" defer></script>
+    <script src="js/movie-detail.js" defer></script>
+</head>
+
+<body>
+    <div id="layout-header"></div>
+    <main class="movie-detail">
+        <!-- 본문 -->
+        <section class="detail-layout">
+            <!-- 왼쪽 콘텐츠 -->
+            <div class="detail-left">
+                <div class="poster-gallery" id="posterGallery"></div>
+
+                <!-- 버튼 네비 -->
+                <nav class="detail-nav">
+                    <button data-target="info-section">주요정보</button>
+                    <button data-target="clips">무비클립</button>
+                    <button data-target="stills">스틸컷</button>
+                    <button data-target="timetable">상영시간표</button>
+                </nav>
+
+                <section id="info-section">
+                    <h2>주요정보</h2>
+                    <p id="synopsis"></p>
+                </section>
+
+                <hr>
+
+                <section id="clips">
+                    <h2>무비클립</h2>
+                    <div id="clipsList"></div>
+                </section>
+
+                <hr>
+
+                <section id="stills">
+                    <h2>스틸컷</h2>
+                    <div id="stills-list"></div>
+                </section>
+
+                <hr>
+
+                <section id="timetable">
+                    <h2 class="md-tt-h2">
+                        이 영화의 모든 상영시간표 · <span id="timetableCount">0</span>
+                    </h2>
+
+                    <div id="timetableGrid" class="md-tt-grid"></div>
+                </section>
+            </div>
+
+            <!-- 오른쪽 (sticky) -->
+            <aside class="detail-right">
+                <span id="en-title"></span>
+                <span id="title"></span>
+                <div class="info-card">
+                    <ul id="meta"></ul>
+                </div>
+
+                <div class="actions">
+                    <button class="cc-share-btn" type="button" id="ccShareBtn" aria-label="공유하기">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.27 3.27 0 0 0 0-1.39l7.02-4.11A2.99 2.99 0 1 0 14 5a3 3 0 0 0 .04.49L7.02 9.6a3 3 0 1 0 0 4.8l7.02 4.11A3 3 0 1 0 18 16.08z" />
+                        </svg>
+                    </button>
+
+                    <button class="reserve">예매하기 →</button>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <div id="layout-footer"></div>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+/* css/timetable-tabs.css */
+.tt-tabs {
+    display: flex;
+    gap: 22px;
+    border-bottom: 1px solid var(--m-line, #ededed);
+    margin: 8px 0 22px;
+    padding-bottom: 10px;
+}
+
+.tt-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--m-sub, #777);
+    text-decoration: none;
+
+    padding: 10px 0;
+    position: relative;
+}
+
+.tt-tab.is-active {
+    color: var(--m-text, #111);
+}
+
+.tt-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -11px;
+    height: 2px;
+    background: var(--m-text, #111);
+}
+

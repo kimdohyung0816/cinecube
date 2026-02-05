@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cinecube(클론) - 예매</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/booking-popup.css" />
+
+  <style>
+    /* booking.html: 독립 예매 페이지 모드(오버레이/팝업 느낌 제거) */
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    /* 기존 팝업용 오버레이를 페이지용으로 무력화 */
+    #rp-overlay {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      padding: 0;
+    }
+    #rp-overlay.is-open {
+      display: flex;
+    }
+
+    /* 모달을 창에 딱 맞게 */
+    #rp-overlay .rp-modal {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* 닫기 버튼은 '창 닫기/뒤로가기' 역할 */
+    .rp-close {
+      line-height: 1;
+    }
+  </style>
+
+  <script src="js/now-timetable.js" defer></script>
+  <!-- 예매 데이터(요일별 상영작 템플릿) 로드: booking.js가 window.CC_WEEK를 사용한다 -->
+  <script src="js/now-timetable.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+
+<body>
+
+  <div class="rp-overlay is-open" id="rp-overlay" aria-hidden="false">
+    <div class="rp-modal" role="dialog" aria-modal="true" aria-label="예매 페이지">
+      <!-- TOP -->
+      <div class="rp-top">
+        <div class="rp-title">
+          <span>영화예매</span>
+          <span style="font-weight:800; opacity:.9;">씨네큐브광화문</span>
+        </div>
+
+        <div class="rp-actions">
+          <button class="rp-reset" type="button" id="rp-reset">예매 다시하기</button>
+          <button class="rp-close" type="button" id="rp-close" aria-label="닫기">×</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: 영화/날짜/시간 선택 -->
+      <div class="rp-step rp-step-1" id="rp-step-1">
+        <div class="rp-body">
+          <!-- 영화 -->
+          <div class="rp-left">
+            <div class="rp-head rp-head-movie">
+              <div class="rp-head-left">
+                <span>영화</span>
+              </div>
+
+              <div class="rp-head-right">
+                <!-- 검색: 돋보기만 -> 클릭 시 펼침 -->
+                <div class="rp-search-wrap" id="rp-search-wrap">
+                  <button class="rp-search-btn" type="button" id="rp-search-btn" aria-label="검색 열기"></button>
+
+                  <div class="rp-search-box" id="rp-search-box" aria-hidden="true">
+                    <input id="rp-search" type="text" placeholder="영화명을 입력해주세요." autocomplete="off" />
+                    <button class="rp-search-clear" type="button" id="rp-search-clear" aria-label="검색 닫기">×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rp-subhead">
+              <div class="rp-sort" role="group" aria-label="정렬">
+                <button class="rp-sort-btn is-active" type="button" data-sort="time" aria-pressed="true">시작시간순</button>
+                <button class="rp-sort-btn" type="button" data-sort="title" aria-pressed="false">가나다순</button>
+              </div>
+            </div>
+
+            <div class="rp-scroll" id="rp-movie-list"></div>
+          </div>
+
+          <!-- 날짜 -->
+          <div class="rp-date">
+            <div class="rp-head center" id="rp-month">-</div>
+            <div class="rp-scroll" id="rp-date-list"></div>
+          </div>
+
+          <!-- 상영시간 -->
+          <div class="rp-time">
+            <div class="rp-head">
+              <span>상영시간</span>
+              <span style="font-size:12px; font-weight:800; color:#666;">≡ ⬚</span>
+            </div>
+            <div class="rp-scroll pad" id="rp-time-list"></div>
+          </div>
+
+          <!-- 구매내역 -->
+          <div class="rp-right">
+            <div class="rp-head">구매내역</div>
+            <div class="rp-right-body">
+              <div class="rp-poster" id="rp-poster">
+                <img id="rp-poster-img" alt="" style="display:none;">
+              </div>
+
+              <div class="rp-mov-title" id="rp-title">-</div>
+
+              <div class="rp-info">
+                <div><span class="k">극장</span><span class="v" id="rp-theater">씨네큐브광화문</span></div>
+                <div><span class="k">상영관</span><span class="v" id="rp-room">-</span></div>
+                <div><span class="k">상영등급</span><span class="v" id="rp-age">-</span></div>
+                <div><span class="k">날짜</span><span class="v" id="rp-date">-</span></div>
+                <div><span class="k">상영시간</span><span class="v" id="rp-time">-</span></div>
+                <div><span class="k">좌석</span><span class="v" id="rp-seat">-</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rp-bottom">
+          <button class="rp-next" type="button" id="rp-next">
+            인원/좌석 선택 <span class="arr">-></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: 좌석 예매 -->
+      <div class="rp-step rp-step-2" id="rp-step-2" aria-hidden="true">
+        <div class="seat-wrap">
+          <!-- 좌: 인원 -->
+          <aside class="seat-left">
+            <div class="seat-left-head">
+              <div class="seat-left-title">인원선택</div>
+              <div class="seat-left-sub" id="seat-price-hint">성인 11,000 / 청소년 9,000</div>
+            </div>
+
+            <div class="seat-people">
+              <div class="people-row">
+                <div class="people-label">성인</div>
+                <div class="people-control">
+                  <button type="button" class="pc-btn" data-target="adult" data-delta="-1">-</button>
+                  <input type="number" id="people-adult" min="0" max="8" value="0" />
+                  <button type="button" class="pc-btn" data-target="adult" data-delta="1">+</button>
+                </div>
+              </div>
+
+              <div class="people-row">
+                <div class="people-label">청소년</div>
+                <div class="people-control">
+                  <button type="button" class="pc-btn" data-target="youth" data-delta="-1">-</button>
+                  <input type="number" id="people-youth" min="0" max="8" value="0" />
+                  <button type="button" class="pc-btn" data-target="youth" data-delta="1">+</button>
+                </div>
+              </div>
+
+              <div class="people-summary">
+                <div>선택 인원: <b id="people-total">0</b>명</div>
+                <div class="people-note">좌석은 인원 수만큼 선택 가능합니다.</div>
+              </div>
+            </div>
+
+            <div class="seat-selected">
+              <div class="seat-selected-title">선택 좌석</div>
+              <div class="seat-selected-list" id="seat-selected-list"></div>
+            </div>
+
+            <button class="seat-back" type="button" id="seat-back">← 영화 선택</button>
+          </aside>
+
+          <!-- 우: 좌석 -->
+          <section class="seat-right">
+            <div class="seat-right-head">
+              <div class="seat-right-title">좌석선택</div>
+              <div class="seat-right-meta" id="seat-meta">-</div>
+            </div>
+
+            <div class="seat-stage">
+              <div class="seat-screen">SCREEN</div>
+
+              <div class="seat-map" id="seat-map"></div>
+
+              <div class="seat-legend">
+                <span class="lg"><i class="dot dot-a"></i> 선택가능</span>
+                <span class="lg"><i class="dot dot-s"></i> 선택됨</span>
+                <span class="lg"><i class="dot dot-x"></i> 판매완료</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="seat-bottom">
+          <div class="seat-total">
+            총 <b id="seat-total-price">0</b>원
+          </div>
+          <button class="seat-pay" type="button" id="seat-pay">결제하기</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 관람등급 안내 -->
+  <div class="rg-overlay" id="rg-overlay" aria-hidden="true">
+    <div class="rg-modal" role="dialog" aria-modal="true" aria-label="관람등급 안내">
+      <div class="rg-top">
+        <div class="rg-top-title">관람등급 안내</div>
+        <button class="rg-close" type="button" id="rg-close" aria-label="닫기">×</button>
+      </div>
+
+      <div class="rg-body">
+        <div class="rg-movie-line" id="rg-movie-line">-</div>
+        <div class="rg-datetime" id="rg-datetime">-</div>
+
+        <div class="rg-card">
+          <div class="rg-card-row">
+            <div class="rg-badge" id="rg-badge">12</div>
+            <div class="rg-card-text">
+              <div class="rg-grade" id="rg-grade">12세 이상 관람가</div>
+              <div class="rg-desc" id="rg-desc">-</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="rg-ok" type="button" id="rg-ok">확인</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

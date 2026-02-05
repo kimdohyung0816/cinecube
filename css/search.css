@@ -1,0 +1,312 @@
+@charset "utf-8";
+
+/* =========================================
+   [SEARCH PAGE LAYOUT]
+   ========================================= */
+
+
+
+/* =========================================
+   [1] LARGE SEARCH BAR (페이지 중앙 검색창)
+   ========================================= */
+.page-search-area {
+    max-width: 600px;
+    margin: 0 auto 80px;
+    /* 검색창 아래 여백 */
+    position: relative;
+}
+
+.page-search-box {
+    display: flex;
+    align-items: center;
+    border-bottom: 4px solid #111;
+    /* 굵은 밑줄 */
+    padding-top: 50px;
+    padding-bottom: 10px;
+}
+
+.page-search-input {
+    width: 100%;
+    border: none;
+    font-size: 32px;
+    font-weight: 800;
+    color: #111;
+    outline: none;
+    background: transparent;
+}
+
+.page-search-input::placeholder {
+    color: #ddd;
+}
+
+.page-search-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 10px;
+}
+
+/* 돋보기 아이콘 (CSS로 그리기) */
+.page-search-icon {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #111;
+    border-radius: 50%;
+    position: relative;
+    display: block;
+}
+
+.page-search-icon::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 3px;
+    background: #111;
+    right: -10px;
+    bottom: -5px;
+    transform: rotate(45deg);
+    border-radius: 4px;
+}
+
+/* =========================================
+   [2] RESULT COUNT BAR (결과 카운트 라인)
+   ========================================= */
+.result-bar {
+    display: flex;
+    align-items: flex-end;
+    /* 텍스트 바닥 정렬 */
+    gap: 10px;
+    border-bottom: 1px solid #ccc;
+    /* 얇은 구분선 */
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+}
+
+.result-label {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111;
+}
+
+.result-count-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--lime);
+    /* 포인트 컬러 */
+}
+
+.result-unit {
+    font-size: 14px;
+    color: #888;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+/* =========================================
+   [3] MOVIE GRID & CARD (영화 목록)
+   ========================================= */
+.movie-grid {
+    display: grid;
+    /* 화면 크기에 따라 열 개수 자동 조절 (최소 230px) */
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 50px 24px;
+}
+
+/* 영화 카드 */
+.movie-item {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.movie-item:hover {
+    transform: translateY(-5px);
+    /* 호버 시 위로 살짝 이동 */
+}
+
+/* 포스터 영역 */
+.poster-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 2.85;
+    /* 표준 포스터 비율 */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f4f4f4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+    margin-bottom: 16px;
+}
+
+.movie-item:hover .poster-wrap {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    /* 호버 시 그림자 강조 */
+}
+
+/* 포스터 대체 텍스트 (이미지 없을 때) */
+.poster-placeholder-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 80%;
+    font-size: 18px;
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.15);
+    line-height: 1.3;
+    user-select: none;
+}
+
+/* 관람 등급 배지 */
+.age-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.age-12 {
+    background: #E8B61B;
+}
+
+/* 12세 - 노랑 */
+.age-15 {
+    background: #DD7430;
+}
+
+/* 15세 - 주황 */
+.age-ALL,
+.age-all {
+    background: #47934A;
+}
+
+/* 전체 - 초록 */
+.age-19 {
+    background: #D92B36;
+}
+
+/* 청불 - 빨강 */
+
+/* 영화 정보 텍스트 */
+.movie-info {
+    padding: 0 4px;
+}
+
+.m-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* 말줄임표 */
+}
+
+.m-badge-text {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lime);
+    border: 1px solid var(--lime);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-bottom: 12px;
+}
+
+/* 예매 버튼 */
+.btn-book {
+    width: 100%;
+    height: 42px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 50px;
+}
+
+.movie-item:hover .btn-book {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+/* =========================================
+   [4] NO RESULT (결과 없음)
+   ========================================= */
+.no-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    opacity: 0.6;
+}
+
+.no-icon {
+    font-size: 50px;
+    margin-bottom: 16px;
+    filter: grayscale(1);
+}
+
+.no-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* 연관 검색어 박스 스타일 */
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    z-index: 100;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: #f9f9f9;
+    color: #0281FF;
+}
+
+/* 검색어와 일치하는 부분 강조 */
+.suggestion-item b {
+    color: #0281FF;
+    font-weight: 800;
+}

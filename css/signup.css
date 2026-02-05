@@ -1,0 +1,244 @@
+/* ===== 기본 설정 ===== */
+body {
+  background-color: #f0f2f5;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+/* ===== 회원가입 컨테이너 (카드) ===== */
+.signup-container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-area img {
+  width: 180px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+.page-subhead {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #888;
+}
+
+hr {
+  border: 0;
+  height: 0.05cm;
+  background-color: #111;
+  margin: 20px 0 25px 0;
+  opacity: 1;
+}
+
+/* ===== 입력 박스 스타일 및 포커스 애니메이션 ===== */
+.input-box-wrap {
+  background-color: #e3e3e3;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-bottom: 8px;
+  position: relative;
+  cursor: text;
+  border: 1.5px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.input-box-wrap:focus-within {
+  border-color: #000000;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.input-label-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  pointer-events: none;
+}
+
+.input-label-row label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+}
+
+.input-label-row .point {
+  color: yellowgreen;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.custom-input {
+  width: 100%;
+  border: none !important;
+  background: transparent !important;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  outline: none;
+}
+
+.custom-input::placeholder {
+  color: #bbb;
+}
+
+.id-box-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-check-small {
+  background: #fff;
+  border: 1px solid black;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.input-guide-text {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+/* ===== 라디오 섹션 스타일 ===== */
+.radio-section {
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.radio-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.radio-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.radio-group input[type="radio"] {
+  display: none;
+}
+
+.radio-group label {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  background-color: #fff;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.radio-group input[type="radio"]:checked+label {
+  background-color: yellowgreen;
+  color: black;
+  border-color: black;
+  font-weight: 700;
+}
+
+/* ===== 하단 버튼 디자인 ===== */
+.btn-cancel-custom {
+  flex: 1;
+  height: 45px;
+  background-color: white;
+  color: #888;
+  border: 1px solid #d3d3d3;
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 양쪽 정렬로 통일 */
+  padding: 0 25px;
+}
+
+.btn-submit-custom {
+  flex: 1;
+  height: 45px;
+  background-color: #111;
+  color: #fff;
+  border: 1px solid black;
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+}
+
+/* ===== 기타 스타일 ===== */
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.page-content {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.page-content2 {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+}
+
+.page-content2 .point {
+  color: yellowgreen;
+  font-weight: bold;
+  font-size: large;
+}
+
+.bottom-links {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+}

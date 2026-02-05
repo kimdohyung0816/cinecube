@@ -1,0 +1,183 @@
+/* ===== Share Button (1st image style) ===== */
+.actions {
+    align-items: center;
+}
+
+.cc-share-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+.cc-share-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: #111;
+    opacity: .92;
+}
+
+.cc-share-btn:hover {
+    border-color: rgba(0, 0, 0, .18);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+    transform: translateY(-1px);
+}
+
+.cc-share-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+}
+
+/* ===== Share Modal (2nd image style) ===== */
+.cc-share-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, .25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.cc-share-overlay.is-open {
+    display: flex;
+}
+
+.cc-share-card {
+    width: min(440px, calc(100vw - 28px));
+    height: 315px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .18);
+    overflow: hidden;
+    transform: translateY(6px);
+    animation: ccSharePop .16s ease forwards;
+}
+
+@keyframes ccSharePop {
+    to {
+        transform: translateY(0);
+    }
+}
+
+.cc-share-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 0px 20px;
+}
+
+.cc-share-title {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.cc-share-close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cc-share-close::before {
+    content: "X";
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    color: #111;
+}
+
+.cc-share-body {
+    padding: 5px 22px 22px;
+    text-align: center;
+}
+
+.cc-share-avatar {
+    width: 86px;
+    height: 86px;
+    border-radius: 999px;
+    object-fit: cover;
+    display: block;
+    margin: 6px auto 12px;
+    background: #eee;
+}
+
+.cc-share-movie {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 6px;
+}
+
+.cc-share-sub {
+    margin: 0 0 18px;
+    color: #8f8f8f;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cc-share-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+
+.cc-share-action {
+    width: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
+
+.cc-share-action .bubble {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .10);
+}
+
+.cc-share-action .label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #111;
+}
+
+.cc-share-action.kakao .bubble {
+    background: #FEE500;
+}
+
+.cc-share-action.url .bubble {
+    background: #f2f2f2;
+}
+
+.cc-share-action svg {
+    width: 20px;
+    height: 20px;
+    fill: #111;
+}
+
+/* open 상태에서 스크롤 잠금 */
+body.cc-share-lock {
+    overflow: hidden;
+}

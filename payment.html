@@ -1,0 +1,118 @@
+<!-- payment.html -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>영화예매 결제</title>
+  <link rel="stylesheet" href="css/payment.css" />
+  <script src="js/payment.js" defer></script>
+</head>
+<body>
+  <header class="pay-header">
+    <div class="pay-header__inner">
+      <div class="pay-header__title">영화예매</div>
+      <button class="pay-header__reset" id="pay-reset" type="button">예매다시하기</button>
+    </div>
+  </header>
+
+  <main class="pay-container">
+    <section class="pay-grid">
+      <!-- LEFT -->
+      <article class="pay-col pay-left">
+        <div class="pay-col__head">예매정보</div>
+
+        <div class="pay-left__box">
+          <div class="pay-left__poster">
+            <img id="p-poster" alt="포스터" />
+            <span class="pay-left__age" id="p-age">12</span>
+          </div>
+
+          <div class="pay-left__title" id="p-title">-</div>
+          <div class="pay-left__meta">
+            <div class="pay-left__rate" id="p-rate">예매율</div>
+          </div>
+
+          <dl class="pay-left__dl">
+            <div class="row"><dt>극장</dt><dd id="p-theater">씨네큐브광화문</dd></div>
+            <div class="row"><dt>날짜</dt><dd id="p-date">-</dd></div>
+            <div class="row"><dt>인원</dt><dd id="p-people">-</dd></div>
+            <div class="row"><dt>상영관</dt><dd id="p-room">-</dd></div>
+            <div class="row"><dt>시간</dt><dd id="p-time">-</dd></div>
+            <div class="row"><dt>좌석</dt><dd id="p-seats">-</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- MIDDLE -->
+      <article class="pay-col pay-mid">
+        <div class="pay-col__head">할인적용</div>
+
+        <div class="pay-mid__pad">
+          <div class="pay-cardgrid" id="discount-group" data-group="discount">
+            <button type="button" class="pay-card" data-value="moviepass" aria-pressed="true">
+              <div class="pay-card__label">영화관람권</div>
+            </button>
+            <button type="button" class="pay-card" data-value="coupon" aria-pressed="false">
+              <div class="pay-card__label">할인쿠폰</div>
+            </button>
+          </div>
+
+          <div class="pay-mid__sectionTitle">결제수단 선택</div>
+
+          <div class="pay-cardgrid pay-cardgrid--pay" id="pay-group" data-group="pay">
+            <button type="button" class="pay-card is-active" data-value="card_input" aria-pressed="true">
+              <div class="pay-card__icon pay-ic pay-ic--card"></div>
+              <div class="pay-card__label">카드(번호입력)</div>
+            </button>
+            <button type="button" class="pay-card" data-value="card_easy" aria-pressed="false">
+              <div class="pay-card__icon pay-ic pay-ic--card2"></div>
+              <div class="pay-card__label">카드(간편결제)</div>
+            </button>
+            <button type="button" class="pay-card" data-value="kakaopay" aria-pressed="false">
+              <div class="pay-card__icon pay-ic pay-ic--kakao">pay</div>
+              <div class="pay-card__label">카카오페이</div>
+            </button>
+            <button type="button" class="pay-card" data-value="payco" aria-pressed="false">
+              <div class="pay-card__icon pay-ic pay-ic--payco">PAYCO</div>
+              <div class="pay-card__label">페이코</div>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT -->
+      <aside class="pay-col pay-right">
+        <div class="pay-col__head">최종결제</div>
+
+        <div class="pay-right__box">
+          <div class="pay-right__row">
+            <div class="k">티켓금액(<span id="p-count">0</span>매)</div>
+            <div class="v" id="p-ticket">0원</div>
+          </div>
+
+          <div class="pay-right__row sub">
+            <div class="k" id="p-line-detail">-</div>
+            <div class="v" id="p-line-price">0원</div>
+          </div>
+
+          <div class="pay-right__divider"></div>
+
+          <div class="pay-right__row total">
+            <div class="k">총 결제금액</div>
+            <div class="v" id="p-total">0원</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="pay-footer">
+      <div class="pay-footer__inner">
+        <button type="button" class="pay-btn pay-btn--dark" id="btn-prev">이전</button>
+        <button type="button" class="pay-btn pay-btn--teal" id="btn-pay">결제</button>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
